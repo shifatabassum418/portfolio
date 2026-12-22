@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+@import '@xyflow/react/dist/style.css';
+
+@theme {
+  --color-ink: #080611;
+  --color-deep: #130b25;
+  --color-panel: #181030;
+  --color-violet: #792bff;
+  --color-electric: #9d4edd;
+  --color-lav: #c4a5ff;
+  --color-soft: #f5f0ff;
+  --color-muted: #aaa0be;
+  --color-cyan: #43d9ff;
+  --color-ok: #35e6a1;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html { color-scheme: dark; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-soft);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: #792bff66; }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; border-radius: 6px; }
+
+.bg-stage {
+  background:
+    radial-gradient(900px 500px at 85% -10%, #792bff2e, transparent 60%),
+    radial-gradient(700px 500px at -10% 40%, #9d4edd1f, transparent 60%),
+    radial-gradient(600px 400px at 60% 110%, #43d9ff14, transparent 60%),
+    var(--color-ink);
+}
+.grid-bg {
+  background-image:
+    linear-gradient(#c4a5ff0d 1px, transparent 1px),
+    linear-gradient(90deg, #c4a5ff0d 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+}
+.glass {
+  background: linear-gradient(180deg, #1c1236cc, #130b25cc);
+  border: 1px solid #c4a5ff1f;
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+}
+.lit { position: relative; overflow: hidden; }
+.lit::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), #9d4edd30, transparent 70%);
+  opacity: 0; transition: opacity .25s;
+}
+.lit:hover::before { opacity: 1; }
+.edge-glow { box-shadow: 0 0 0 1px #792bff66, 0 0 32px -8px #792bffaa; }
+.text-grad {
+  background: linear-gradient(90deg, #c4a5ff, #9d4edd 45%, #43d9ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); }
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #c4a5ff33; border-radius: 8px; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 #35e6a177; } 100% { box-shadow: 0 0 0 10px #35e6a100; } }
+.dash-flow { stroke-dasharray: 6 6; animation: dash 1s linear infinite; }
+.pulse-dot { animation: pulse-ring 1.8s ease-out infinite; }
+
+.react-flow__attribution { display: none; }
+.react-flow__node { cursor: pointer; }
+.react-flow__controls button { background: #181030; border-color: #c4a5ff22; fill: #c4a5ff; }
+.react-flow__edge-path { stroke: #9d4edd; stroke-width: 1.6; }
+.react-flow__edge.animated .react-flow__edge-path { stroke: #43d9ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
